@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bucca — تأكيد البريد / Email confirmed</title>
+<style>
+  :root{--petrol:#0b5c7a;--deep:#073a4e;--amber:#f59e0b;--ok:#16a34a;--err:#dc2626}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       font-family:-apple-system,"Segoe UI",Roboto,Tahoma,Arial,sans-serif;
+       background:linear-gradient(180deg,var(--petrol),var(--deep));color:#1a1a1a;padding:24px}
+  .card{background:#fff;border-radius:20px;max-width:440px;width:100%;padding:36px 28px;text-align:center;
+        box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  .brand{font-weight:800;font-size:1.5rem;color:var(--petrol);letter-spacing:.5px}
+  .bar{width:48px;height:5px;border-radius:3px;background:var(--amber);margin:10px auto 26px}
+  .icon{width:76px;height:76px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;
+        justify-content:center;font-size:40px;color:#fff;background:var(--ok)}
+  .icon.err{background:var(--err)}
+  h1{font-size:1.35rem;margin:0 0 10px}
+  p{margin:6px 0;line-height:1.7;color:#374151}
+  .en{direction:ltr;margin-top:22px;padding-top:18px;border-top:1px solid #e5e7eb}
+  .en h1{font-size:1.1rem}
+  .help{font-size:.85rem;color:#6b7280;margin-top:22px}
+  a{color:var(--petrol)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">Bucca</div>
+  <div class="bar"></div>
+
+  <section id="ok">
+    <div class="icon">&#10003;</div>
+    <h1>تم تأكيد بريدك الإلكتروني</h1>
+    <p>حسابك في Bucca جاهز.</p>
+    <p>ارجع إلى تطبيق <b>Bucca</b> وسجّل الدخول بإيميلك وكلمة السر.</p>
+    <div class="en">
+      <h1>Your email is confirmed</h1>
+      <p>Your Bucca account is ready. Go back to the <b>Bucca</b> app and sign in with your email and password.</p>
+    </div>
+  </section>
+
+  <section id="err" hidden>
+    <div class="icon err">!</div>
+    <h1>الرابط منتهي أو مستخدم مسبقاً</h1>
+    <p>جرّب تسجيل الدخول في تطبيق Bucca. إذا ظهر أن البريد غير مؤكد، سجّل من جديد ليصلك رابط جديد.</p>
+    <div class="en">
+      <h1>This link has expired or was already used</h1>
+      <p>Try signing in to the Bucca app. If it says your email is not confirmed, sign up again to get a new link.</p>
+    </div>
+  </section>
+
+  <p class="help">مساعدة / Help: <a href="mailto:hqbank.support@gmail.com">hqbank.support@gmail.com</a></p>
+</main>
+<script>
+  // Supabase adds error details to the URL when a link is expired or invalid.
+  var q = location.search + "&" + location.hash.replace(/^#/, "");
+  if (/(^|[?&])error(_code)?=/.test(q)) {
+    document.getElementById("ok").hidden = true;
+    document.getElementById("err").hidden = false;
+  }
+  // Drop tokens or codes from the address bar; this page does not use them.
+  if (location.search || location.hash) history.replaceState(null, "", location.pathname);
+</script>
+</body>
+</html>
